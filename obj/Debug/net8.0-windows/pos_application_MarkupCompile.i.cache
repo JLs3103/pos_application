@@ -1,0 +1,20 @@
+﻿pos_application
+1.0.0.0
+
+winexe
+C#
+.cs
+D:\My Lesson\Project\pos_application\obj\Debug\net8.0-windows\
+pos_application
+none
+false
+TRACE;DEBUG;NET;NET8_0;NETCOREAPP;WINDOWS;WINDOWS7_0;NET5_0_OR_GREATER;NET6_0_OR_GREATER;NET7_0_OR_GREATER;NET8_0_OR_GREATER;NETCOREAPP3_0_OR_GREATER;NETCOREAPP3_1_OR_GREATER;WINDOWS7_0_OR_GREATER
+D:\My Lesson\Project\pos_application\App.xaml
+567148308
+81008807676
+17-530317822
+2121992791706
+BahanPage.xaml;CashierPage.xaml;DashboardPage.xaml;MainWindow.xaml;MakananPage.xaml;
+
+False
+

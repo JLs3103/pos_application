@@ -1,0 +1,89 @@
+﻿<Page x:Class="pos_application.BahanPage"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Title="Bahan"
+      Background="{StaticResource BackgroundBrush}">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <TextBlock Text="Daftar Bahan Baku" 
+                   Style="{StaticResource Header1}"
+                   Margin="20,20,20,10"/>
+
+        <ScrollViewer Grid.Row="1" 
+                      VerticalScrollBarVisibility="Auto"
+                      Margin="10,0,10,10">
+            <ItemsControl x:Name="BahanList" Margin="10">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel Orientation="Horizontal"/>
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardStyle}" Width="240">
+                            <StackPanel>
+                                <!-- Image Container -->
+                                <Border Height="180" CornerRadius="8" Margin="0,0,0,15" Background="#F0F0F0" ClipToBounds="True">
+                                    <Image Source="{Binding Gambar}" Stretch="UniformToFill"/>
+                                </Border>
+                                
+                                <TextBlock Text="{Binding Nama}" 
+                                           Style="{StaticResource Header2}" 
+                                           HorizontalAlignment="Left"
+                                           Margin="0,0,0,8"/>
+                                
+                                <!-- Tampilkan jumlah dan satuan secara terpisah dalam satu baris -->
+                                <Grid Margin="0,0,0,15">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Text="Tersedia:" 
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               VerticalAlignment="Center"/>
+                                    <TextBlock Grid.Column="1" 
+                                               Foreground="{StaticResource PrimaryBrush}"
+                                               FontWeight="Bold"
+                                               FontSize="16"
+                                               VerticalAlignment="Center">
+                                        <Run Text="{Binding Jumlah}"/>
+                                        <Run Text=" "/>
+                                        <Run Text="{Binding Satuan}"/>
+                                    </TextBlock>
+                                </Grid>
+
+                                <!-- Divider -->
+                                <Rectangle Height="1" Fill="{StaticResource DividerBrush}" Margin="0,0,0,15"/>
+
+                                <!-- Controls -->
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <Button Grid.Column="0" Content="−" 
+                                            Style="{StaticResource DangerActionButtonStyle}"
+                                            Click="DecrementBahan_Click" 
+                                            Tag="{Binding}" 
+                                            HorizontalAlignment="Center"/>
+                                    
+                                    <Button Grid.Column="1" Content="+" 
+                                            Style="{StaticResource ActionButtonStyle}"
+                                            Click="IncrementBahan_Click" 
+                                            Tag="{Binding}" 
+                                            HorizontalAlignment="Center"/>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Page>
